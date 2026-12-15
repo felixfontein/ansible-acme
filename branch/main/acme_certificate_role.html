@@ -227,7 +227,8 @@ To check whether it is installed, run <code class="code docutils literal notrans
 <a class="ansibleOptionLink" href="#parameter-main--acme_certificate_algorithm" title="Permalink to this option"></a><p class="ansible-option-type-line"><span class="ansible-option-type">string</span></p>
 </div></td>
 <td><div class="ansible-option-cell"><p>The algorithm used for creating private keys.</p>
-<p>The default is <code class="ansible-value docutils literal notranslate"><span class="pre">rsa</span></code> for RSA keys.</p>
+<p>The default is <code class="ansible-value docutils literal notranslate"><span class="pre">rsa</span></code> for RSA keys. This default will eventually change.</p>
+<p>ML-DSA keys (<code class="docutils literal notranslate"><span class="pre">ml-dsa-44</span></code>, <code class="docutils literal notranslate"><span class="pre">ml-dsa-65</span></code>, and <code class="docutils literal notranslate"><span class="pre">ml-dsa-87</span></code>) are supported since felixfontein.acme 0.12.0.</p>
 <p>Other choices are <code class="ansible-value docutils literal notranslate"><span class="pre">p-256</span></code>, <code class="ansible-value docutils literal notranslate"><span class="pre">p-384</span></code> or <code class="ansible-value docutils literal notranslate"><span class="pre">p-521</span></code> for the NIST elliptic curves <code class="docutils literal notranslate"><span class="pre">prime256v1</span></code>, <code class="docutils literal notranslate"><span class="pre">secp384r1</span></code> and <code class="docutils literal notranslate"><span class="pre">secp521r1</span></code>, respectively.</p>
 <p class="ansible-option-line"><strong class="ansible-option-choices">Choices:</strong></p>
 <ul class="simple">
@@ -235,6 +236,9 @@ To check whether it is installed, run <code class="code docutils literal notrans
 <li><p><code class="ansible-option-choices-entry docutils literal notranslate"><span class="pre">&quot;p-256&quot;</span></code></p></li>
 <li><p><code class="ansible-option-choices-entry docutils literal notranslate"><span class="pre">&quot;p-384&quot;</span></code></p></li>
 <li><p><code class="ansible-option-choices-entry docutils literal notranslate"><span class="pre">&quot;p-521&quot;</span></code></p></li>
+<li><p><code class="ansible-option-choices-entry docutils literal notranslate"><span class="pre">&quot;ml-dsa-44&quot;</span></code></p></li>
+<li><p><code class="ansible-option-choices-entry docutils literal notranslate"><span class="pre">&quot;ml-dsa-65&quot;</span></code></p></li>
+<li><p><code class="ansible-option-choices-entry docutils literal notranslate"><span class="pre">&quot;ml-dsa-87&quot;</span></code></p></li>
 </ul>
 </div></td>
 </tr>
