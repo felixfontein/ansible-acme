@@ -208,9 +208,13 @@ argument_specs:
           - p-256
           - p-384
           - p-521
+          - ml-dsa-44
+          - ml-dsa-65
+          - ml-dsa-87
         description:
           - The algorithm used for creating private keys.
-          - The default is V(rsa) for RSA keys.
+          - The default is V(rsa) for RSA keys. This default will eventually change.
+          - ML-DSA keys (C(ml-dsa-44), C(ml-dsa-65), and C(ml-dsa-87)) are supported since felixfontein.acme 0.12.0.
           - Other choices are V(p-256), V(p-384) or V(p-521) for the NIST elliptic curves C(prime256v1),
             C(secp384r1) and C(secp521r1), respectively.
       acme_certificate_key_length:

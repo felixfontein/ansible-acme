@@ -1,0 +1,2 @@
+minor_changes:
+  - "Support ML-DSA account keys and certificate keys. This requires a new enough community.crypto version (https://github.com/felixfontein/ansible-acme/pull/119)."

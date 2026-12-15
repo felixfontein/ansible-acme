@@ -7,10 +7,17 @@
   community.crypto.openssl_privatekey:
     path: "{{ [acme_certificate_keys_path, acme_certificate_key_name ~ '.key'] | community.general.path_join }}"
     mode: "{{ acme_certificate_privatekey_mode }}"
-    type: "{{ 'RSA' if acme_certificate_algorithm == 'rsa' else 'ECC' }}"
+    type: >-
+      {{
+        'RSA' if acme_certificate_algorithm == 'rsa' else
+        'ML-DSA-44' if acme_certificate_algorithm == 'ml-dsa-44' else
+        'ML-DSA-65' if acme_certificate_algorithm == 'ml-dsa-65' else
+        'ML-DSA-87' if acme_certificate_algorithm == 'ml-dsa-87' else
+        'ECC'
+      }}
     size: "{{ acme_certificate_key_length if acme_certificate_algorithm == 'rsa' else omit }}"
     curve: >-
-      {{ omit if acme_certificate_algorithm == 'rsa' else
+      {{ omit if acme_certificate_algorithm in ['rsa', 'ml-dsa-44', 'ml-dsa-65', 'ml-dsa-87'] else
          'secp256r1' if acme_certificate_algorithm == 'p-256' else
          'secp384r1' if acme_certificate_algorithm == 'p-384' else
          'secp521r1' if acme_certificate_algorithm == 'p-521' else
@@ -35,10 +42,17 @@
               empty_on_not_exist=true
           ) | default(omit, true)
           if not acme_certificate_regenerate_private_keys else omit }}
-      type: "{{ 'RSA' if acme_certificate_algorithm == 'rsa' else 'ECC' }}"
+      type: >-
+        {{
+          'RSA' if acme_certificate_algorithm == 'rsa' else
+          'ML-DSA-44' if acme_certificate_algorithm == 'ml-dsa-44' else
+          'ML-DSA-65' if acme_certificate_algorithm == 'ml-dsa-65' else
+          'ML-DSA-87' if acme_certificate_algorithm == 'ml-dsa-87' else
+          'ECC'
+        }}
       size: "{{ acme_certificate_key_length if acme_certificate_algorithm == 'rsa' else omit }}"
       curve: >-
-        {{ omit if acme_certificate_algorithm == 'rsa' else
+        {{ omit if acme_certificate_algorithm in ['rsa', 'ml-dsa-44', 'ml-dsa-65', 'ml-dsa-87'] else
            'secp256r1' if acme_certificate_algorithm == 'p-256' else
            'secp384r1' if acme_certificate_algorithm == 'p-384' else
            'secp521r1' if acme_certificate_algorithm == 'p-521' else

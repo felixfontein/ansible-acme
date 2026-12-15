@@ -25,10 +25,17 @@
     community.crypto.openssl_privatekey:
       path: "{{ acme_certificate_acme_account }}"
       mode: "0600"
-      type: "{{ 'RSA' if acme_certificate_account_algorithm == 'rsa' else 'ECC' }}"
+      type: >-
+        {{
+          'RSA' if acme_certificate_account_algorithm == 'rsa' else
+          'ML-DSA-44' if acme_certificate_account_algorithm == 'ml-dsa-44' else
+          'ML-DSA-65' if acme_certificate_account_algorithm == 'ml-dsa-65' else
+          'ML-DSA-87' if acme_certificate_account_algorithm == 'ml-dsa-87' else
+          'ECC'
+        }}
       size: "{{ acme_certificate_account_key_length if acme_certificate_account_algorithm == 'rsa' else omit }}"
       curve: >-
-        {{ omit if acme_certificate_account_algorithm == 'rsa' else
+        {{ omit if acme_certificate_account_algorithm in ['rsa', 'ml-dsa-44', 'ml-dsa-65', 'ml-dsa-87'] else
            'secp256r1' if acme_certificate_account_algorithm == 'p-256' else
            'secp384r1' if acme_certificate_account_algorithm == 'p-384' else
            'secp521r1' if acme_certificate_account_algorithm == 'p-521' else
@@ -45,10 +52,17 @@
     block:
     - name: Creating new private account key (sops encrypted)
       community.crypto.openssl_privatekey_pipe:
-        type: "{{ 'RSA' if acme_certificate_account_algorithm == 'rsa' else 'ECC' }}"
+        type: >-
+          {{
+            'RSA' if acme_certificate_account_algorithm == 'rsa' else
+            'ML-DSA-44' if acme_certificate_account_algorithm == 'ml-dsa-44' else
+            'ML-DSA-65' if acme_certificate_account_algorithm == 'ml-dsa-65' else
+            'ML-DSA-87' if acme_certificate_account_algorithm == 'ml-dsa-87' else
+            'ECC'
+          }}
         size: "{{ acme_certificate_account_key_length if acme_certificate_account_algorithm == 'rsa' else omit }}"
         curve: >-
-          {{ omit if acme_certificate_account_algorithm == 'rsa' else
+          {{ omit if acme_certificate_account_algorithm in ['rsa', 'ml-dsa-44', 'ml-dsa-65', 'ml-dsa-87'] else
              'secp256r1' if acme_certificate_account_algorithm == 'p-256' else
              'secp384r1' if acme_certificate_account_algorithm == 'p-384' else
              'secp521r1' if acme_certificate_account_algorithm == 'p-521' else
